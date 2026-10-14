@@ -114,7 +114,7 @@ For the code and/or model, please cite:
 
 ```
 @misc{grambow2023ringer,
-    title={{RINGER}: Rapid Conformer Generation for Macrocycles with Sequence-Conditioned Internal Coordinate Diffusion}, 
+    title={{RINGER}: Rapid Conformer Generation for Macrocycles with Sequence-Conditioned Internal Coordinate Diffusion},
     author={Colin A. Grambow and Hayley Weir and Nathaniel L. Diamant and Alex M. Tseng and Tommaso Biancalani and Gabriele Scalia and Kangway V. Chuang},
     year={2023},
     eprint={2305.19800},
@@ -147,7 +147,7 @@ You can also cite the CREMP Zenodo repository directly:
                   Cunningham, Christian N. and
                   Biancalani, Tommaso and
                   Chuang, Kangway V.},
-  title        = {{CREMP: Conformer-Rotamer Ensembles of Macrocyclic 
+  title        = {{CREMP: Conformer-Rotamer Ensembles of Macrocyclic
                    Peptides for Machine Learning}},
   month        = may,
   year         = 2023,
