@@ -70,14 +70,27 @@ The script will run the optimization to reconstruct the ring coordinates, follow
 
 Run `python scripts/reconstruct_single.py --help` for an overview of other parameters available for reconstruction.
 
+## Rejection
+
+The ring-closing optimization only constrains bond distances, so it occasionally returns geometries that no longer match the sampled ring torsions. As described in the paper, these conformers are rejected using [scripts/reject_samples.py](scripts/reject_samples.py), which re-measures the ring dihedrals of each reconstructed conformer and discards it if its ring TFD to the sampled dihedrals is 0.01 or larger. The results reported in the paper (Figure 3, Supplementary Table S.7) were computed on the filtered conformers. To filter all reconstructed molecules, run:
+
+```shell
+python scripts/reject_samples.py \
+    sample/samples.pickle \
+    sample/reconstructed_mols \
+    sample/reconstructed_mols_filtered
+```
+
+This typically removes about a quarter of the conformers and saves the remaining ones in `sample/reconstructed_mols_filtered`. Pass `--idx` to filter a single molecule instead, e.g., as part of the reconstruction job array.
+
 ## Evaluation
 
-As with reconstruction, computing metrics is best done separately for each molecule using [scripts/compute_metrics_single.py](scripts/compute_metrics_single.py) followed by aggregation across molecules using [scripts/aggregate_metrics.py](scripts/aggregate_metrics.py). For example, to compute metrics for the `H.A.S.V` macrocycle, run
+As with reconstruction, computing metrics is best done separately for each molecule using [scripts/compute_metrics_single.py](scripts/compute_metrics_single.py) followed by aggregation across molecules using [scripts/aggregate_metrics.py](scripts/aggregate_metrics.py). For example, to compute metrics for the filtered conformers of the `H.A.S.V` macrocycle, run
 
 ```shell
 python scripts/compute_metrics_single.py \
     cremp/test/H.A.S.V.pickle \
-    sample/reconstructed_mols/H.A.S.V.pickle
+    sample/reconstructed_mols_filtered/H.A.S.V.pickle
 ```
 
 Run `python scripts/compute_metrics_single.py --help` and `python scripts/aggregate_metrics.py --help` for an overview of other parameters available for computing metrics.
