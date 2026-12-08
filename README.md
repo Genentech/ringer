@@ -36,7 +36,7 @@ train conditional.json --wandb-run <run_name>
 
 ## Sampling
 
-The [pre-trained model](assets/models/conditional) is included in this repository.
+The [pre-trained model](assets/models/conditional) is included in this repository. The results reported in the paper were generated with an earlier checkpoint from the same training run, which is included in [assets/models/conditional_paper](assets/models/conditional_paper). To reproduce the paper's results, use `--model-dir assets/models/conditional_paper` instead.
 
 To generate samples for the CREMP test set, run:
 
